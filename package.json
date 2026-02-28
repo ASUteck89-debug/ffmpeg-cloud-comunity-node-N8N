@@ -1,0 +1,29 @@
+{
+  "name": "n8n-nodes-ffmpeg-micro",
+  "version": "0.1.0",
+  "description": "n8n community node for cloud FFmpeg processing via FFmpeg Micro API",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "mkdir -p dist/nodes/FFmpegMicro && cp src/nodes/FFmpegMicro/ffmpeg.svg dist/nodes/FFmpegMicro/ffmpeg.svg",
+    "lint": "echo 'No lint configured'",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/FFmpegMicroApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/FFmpegMicro/FFmpegMicro.node.js"
+    ]
+  }
+}
